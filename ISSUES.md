@@ -1,10 +1,10 @@
 # Tareas de la prueba
 
-Trabaja en el backend que elegiste (`backend-node/` **o** `backend-go/`). Estas descripciones aplican a ambos.
+Trabaja en el backend que elegiste (`backend-node/` **o** `backend-go/`). Todo lo que sigue aplica igual para los dos.
 
 ## 1. El proyecto no levanta
 
-Al ejecutar `docker compose up --build` la API no arranca correctamente. Encuentra la causa, corrígela y explica en `NOTES.md` qué pasaba.
+Cuando corres `docker compose up --build`, la API no arranca bien. Encuentra por qué, arréglalo y cuéntanos en `NOTES.md` qué estaba pasando.
 
 Pista: revisa los logs de cada servicio.
 
@@ -12,44 +12,44 @@ Pista: revisa los logs de cada servicio.
 
 **Reporte de soporte:** "Una entrega marcada como `delivered` volvió a `in_transit` y luego se canceló. Eso no debería pasar."
 
-Flujo válido de estados:
+Así deberían moverse los estados:
 
 ```
 pending → assigned → in_transit → delivered
    └────────┴────────────┴──→ cancelled
 ```
 
-`delivered` y `cancelled` son estados finales. Corrige la causa raíz (no un parche en un solo endpoint). Los tests existentes deben pasar.
+`delivered` y `cancelled` son estados finales: de ahí no se sale. Arregla el problema de fondo, no solo en un endpoint. Los tests que ya existen deben pasar.
 
-## 3. La paginación de `GET /deliveries` devuelve datos incorrectos
+## 3. La paginación de `GET /deliveries` devuelve datos mal
 
-**Reporte de soporte:** "La primera página aparece vacía o salta registros, y con `limit=100000` la API se pone lenta."
+**Reporte de soporte:** "La primera página sale vacía o se salta registros, y si pido `limit=100000` la API se pone muy lenta."
 
-Reglas esperadas:
+Lo que esperamos:
 
-- `page` empieza en 1. Si falta o es inválido, usa 1.
-- `limit` por defecto 20 y máximo 100. Si es inválido o menor a 1, usa 20.
+- `page` empieza en 1. Si no viene o no es válido, se usa 1.
+- `limit` es 20 por defecto y 100 como máximo. Si no es válido o es menor que 1, se usa 20.
 
-Los tests existentes deben pasar. Si ves otros problemas de rendimiento, anótalos en `NOTES.md`.
+Los tests que ya existen deben pasar. Si notas otros problemas de rendimiento, anótalos en `NOTES.md`.
 
-## 4. Nuevo endpoint: historial de una entrega
+## 4. Endpoint nuevo: historial de una entrega
 
 Agrega `GET /deliveries/:id/events`:
 
-- Devuelve los eventos de estado de la entrega, ordenados del más reciente al más antiguo.
-- `id` debe ser un entero positivo; si no, responde `400` con un mensaje claro.
+- Devuelve los eventos de estado de esa entrega, del más reciente al más antiguo.
+- `id` tiene que ser un entero positivo. Si no lo es, responde `400` con un mensaje claro.
 - Si la entrega no existe, responde `404`.
-- Escribe tests para la validación y la lógica que agregues.
+- Escribe tests para la validación y para la lógica que agregues.
 
 ## 5. Frontend
 
-1. **Error:** al cambiar el estado de una entrega en la lista, la pantalla no se actualiza hasta recargar la página. Corrígelo (los tests de `frontend/` deben pasar).
-2. **Filtro:** agrega un filtro por estado en la lista (por ejemplo, un `select`). Usa TypeScript con tipos correctos.
+1. **Bug:** cuando cambias el estado de una entrega en la lista, la pantalla no se actualiza hasta que recargas la página. Arréglalo (los tests de `frontend/` deben pasar).
+2. **Filtro:** agrega un filtro por estado en la lista (un `select` está bien). Usa TypeScript con los tipos correctos.
 
 ## 6. Incidente
 
-Lee [`INCIDENT.md`](./INCIDENT.md) y el log en `logs/`. Escribe en `NOTES.md` cómo lo reproducirías, la causa probable y cómo lo corregirías. No necesitas implementar la corrección.
+Lee [`INCIDENT.md`](./INCIDENT.md) y el log en `logs/`. En `NOTES.md` cuéntanos cómo lo reproducirías, cuál crees que es la causa y cómo lo arreglarías. No necesitas implementar el arreglo.
 
 ## 7. NOTES.md
 
-Completa `NOTES.md`: decisiones, qué harías con más tiempo y el registro de uso de IA.
+Completa `NOTES.md` con tus decisiones, lo que harías si tuvieras más tiempo y cómo usaste IA.
