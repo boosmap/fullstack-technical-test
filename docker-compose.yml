@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: deliveries
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  api:
+    build: ./backend-${BACKEND:-node}
+    environment:
+      DB_URL: postgres://app:app@db:5432/deliveries?sslmode=disable
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db

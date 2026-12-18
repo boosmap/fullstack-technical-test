@@ -1,0 +1,16 @@
+2026-12-14T21:58:02Z level=info msg="deploy finished" version=1.8.3 previous=1.8.2
+2026-12-14T22:03:41Z level=info msg="delivery created" code=DLV-0101 source=api distance_km=4.2 speed_kmh=28 eta_value=9 eta_unit=minutes
+2026-12-14T22:04:10Z level=info msg="delivery created" code=DLV-0102 source=api distance_km=11.0 speed_kmh=30 eta_value=22 eta_unit=minutes
+2026-12-14T22:15:33Z level=info msg="bulk import started" file=entregas_lunes.csv rows=40 source=bulk_import
+2026-12-14T22:15:34Z level=info msg="delivery created" code=DLV-0103 source=bulk_import distance_km=3.8 speed_kmh=28 eta_value=489 eta_unit=seconds
+2026-12-14T22:15:34Z level=info msg="delivery created" code=DLV-0104 source=bulk_import distance_km=6.5 speed_kmh=30 eta_value=780 eta_unit=seconds
+2026-12-14T22:15:34Z level=info msg="delivery created" code=DLV-0105 source=bulk_import distance_km=9.1 speed_kmh=30 eta_value=1092 eta_unit=seconds
+2026-12-14T22:15:35Z level=info msg="bulk import finished" rows_ok=40 rows_failed=0
+2026-12-14T22:31:07Z level=info msg="delivery created" code=DLV-0106 source=api distance_km=7.7 speed_kmh=29 eta_value=16 eta_unit=minutes
+2026-12-15T11:20:45Z level=info msg="delivery read" code=DLV-0103 eta_minutes=489 customer_visible_eta="8h 9m"
+2026-12-15T11:20:51Z level=info msg="delivery read" code=DLV-0104 eta_minutes=780 customer_visible_eta="13h 0m"
+2026-12-15T11:21:02Z level=info msg="delivery read" code=DLV-0102 eta_minutes=22 customer_visible_eta="22m"
+2026-12-15T11:21:30Z level=warn msg="eta above threshold" code=DLV-0105 eta_minutes=1092 threshold_minutes=240
+2026-12-15T11:24:12Z level=info msg="delivery read" code=DLV-0106 eta_minutes=16 customer_visible_eta="16m"
+2026-12-15T11:26:48Z level=warn msg="support ticket linked" ticket=SUP-3341 code=DLV-0103
+2026-12-15T11:27:19Z level=warn msg="support ticket linked" ticket=SUP-3342 code=DLV-0104
