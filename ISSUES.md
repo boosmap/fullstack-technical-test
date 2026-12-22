@@ -50,6 +50,18 @@ Agrega `GET /deliveries/:id/events`:
 
 Lee [`INCIDENT.md`](./INCIDENT.md) y el log en `logs/`. En `NOTES.md` cuéntanos cómo lo reproducirías, cuál crees que es la causa y cómo lo arreglarías. No necesitas implementar el arreglo.
 
-## 7. NOTES.md
+## 7. SQL
+
+Crea el archivo `reports.sql` en la raíz del repo con dos consultas. Debes poder correrlas contra la base de datos de `docker compose`.
+
+1. **Reporte por estado:** para cada estado de `deliveries`, devuelve cuántas entregas hay y el tiempo promedio entre el primer y el último evento de cada entrega. Incluye también las entregas que no tienen eventos.
+2. **Datos inconsistentes:** lista las entregas que cumplen alguna de estas condiciones, indicando cuál:
+   - su `status` no coincide con el de su evento más reciente;
+   - tienen algún evento posterior a `delivered` o `cancelled`;
+   - no tienen eventos.
+
+No cambies los datos de ejemplo. En `NOTES.md` explica brevemente cada consulta y qué pasaría con ella si `delivery_events` tuviera 10 millones de filas.
+
+## 8. NOTES.md
 
 Completa `NOTES.md` con tus decisiones, lo que harías si tuvieras más tiempo y cómo usaste IA.
