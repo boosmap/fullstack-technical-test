@@ -36,7 +36,8 @@ Los detalles están en [`ISSUES.md`](./ISSUES.md) e [`INCIDENT.md`](./INCIDENT.m
 3. **Agregar el endpoint nuevo**, con validación y tests.
 4. **Corregir el bug del frontend** y agregar el filtro por estado.
 5. **Investigar el incidente** y escribir tu diagnóstico.
-6. **Completar `NOTES.md`** con tus decisiones y cómo usaste IA.
+6. **Escribir dos consultas SQL** en `reports.sql`.
+7. **Completar `NOTES.md`** con tus decisiones y cómo usaste IA.
 
 ### Cómo correrlo
 
